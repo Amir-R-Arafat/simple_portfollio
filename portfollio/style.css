@@ -1,0 +1,564 @@
+:root {
+  --bg: #660c57;
+  --bg-alt: #610d6c;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --accent: #5f61d3;
+  --border: #1f2933;
+  --radius: 12px;
+  --shadow: 0 18px 45px rgba(15, 23, 42, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #4a4c03 0, #020617 55%, #000 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  width: min(1100px, 100% - 2.5rem);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-alt {
+  background: radial-gradient(circle at top left, #5f6688, #182c2c 45%, #d24c4c 100%);
+}
+
+/* Header / Navbar */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+   background: linear-gradient(
+    to bottom,
+    rgba(8, 11, 23, 0.95),   /* top: blue-ish */
+    rgba(143, 161, 202, 0.85)     /* bottom: dark */
+  );
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+}
+
+/* Logo image */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.5rem;           /* some space inside */
+  border: 1px solid rgba(148,163,184,0.4);
+  border-radius: 20px;
+  background-color: rgba(15,23,42,0.9); /* or any color you want */
+  text-decoration: none;
+}
+
+
+.logo img {
+  height: 36px;    /* change this to resize logo */
+  width: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+/* Nav links */
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.18s ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #22c55e, #6366f1);
+  transition: width 0.2s ease-out;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.tag {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  margin: 0.4rem 0;
+}
+
+.hero h2 {
+  margin: 0 0 0.6rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hero-text {
+  max-width: 32rem;
+  color: #cbd5f5;
+}
+
+.hero-buttons {
+  margin-top: 1.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #22c55e, #6366f1);
+  color: #020617;
+  box-shadow: 0 15px 35px rgba(22, 163, 74, 0.45);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 45px rgba(22, 163, 74, 0.6);
+}
+
+.btn.outline {
+  background: transparent;
+  border-color: rgba(148, 163, 184, 0.4);
+  color: var(--text);
+}
+
+.btn.outline:hover {
+  border-color: var(--accent);
+  background: rgba(15, 23, 42, 0.7);
+}
+
+/* Hero avatar (placeholder circle) */
+/* Hero right side: photo + calendar stacked */
+.hero-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7.5rem;
+}
+
+
+
+.avatar {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background-image: url("photo.jpg"); /* change to your file name */
+  background-size: cover;          /* zoom/crop to fill the circle */
+  background-position: center;     /* center your face */
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.65);
+  border: 3px solid rgba(148, 163, 184, 0.5); /* optional border */
+}
+
+
+/* Section titles */
+.section-title {
+  font-size: 1.7rem;
+  margin: 0 0 1rem;
+}
+
+.section p {
+  max-width: 40rem;
+  color: #cbd5f5;
+}
+
+/* Projects grid */
+.grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: radial-gradient(circle at top left, rgba(17, 53, 136, 0.95), rgba(15, 23, 42, 0.85));
+  border-radius: var(--radius);
+  border: 1px solid rgba(22, 62, 118, 0.16);
+  padding: 1.4rem 1.3rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.7);
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(94, 234, 212, 0.8);
+  box-shadow: 0 25px 55px rgba(15, 23, 42, 0.9);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  color: #e5e7eb;
+}
+
+.link {
+  display: inline-flex;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+ 
+/* Calendar widget (card style) */
+.calendar-widget {
+  margin-top: 2rem;
+  width: 260px;
+  max-width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f9fafb;
+  color: #1f2937;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.7);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Top with rings + red bar */
+.cal-top {
+  background: linear-gradient(to bottom, #f97373, #ef4444);
+  padding: 0.6rem 0.8rem 0.2rem;
+  position: relative;
+}
+
+.cal-rings {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 0.4rem;
+}
+
+.cal-rings span {
+  width: 16px;
+  height: 10px;
+  border-radius: 999px;
+  background: #111827;
+}
+
+/* White holes under rings (small detail) */
+.cal-top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  height: 6px;
+  background:
+    radial-gradient(circle at 10% 50%, #f9fafb 0, #f9fafb 55%, transparent 56%) repeat-x;
+  background-size: 32px 6px;
+}
+
+/* Month / year text */
+.cal-header-bar {
+  margin-top: 0.2rem;
+  padding: 0.35rem 0.4rem 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f9fafb;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* Body */
+.cal-body {
+  padding: 0.7rem 0.6rem 0.8rem;
+  background: #ffffff;
+}
+
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+  font-size: 0.7rem;
+}
+
+.cal-weekdays span {
+  text-align: center;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+/* Day cells */
+.cal-days span {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #111827;
+}
+
+/* Empty leading cells for offset */
+.cal-days span.empty {
+  background: transparent;
+}
+
+/* Today highlight */
+.cal-days span.today {
+  background: #ef4444;
+  color: #f9fafb;
+  font-weight: 600;
+}
+
+/* Optional hover */
+.cal-days span:not(.empty):hover {
+  background: #e5e7eb;
+}
+
+
+/* Skills */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.skills-list span {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 0.85rem;
+}
+
+/* Contact */
+.contact-form {
+  margin-top: 1.7rem;
+  max-width: 32rem;
+  padding: 1.4rem 1.3rem;
+  border-radius: var(--radius);
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  color: #e5e7eb;
+}
+
+input,
+textarea {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 1.5rem 0 1.3rem;
+  background: rgba(15, 23, 42, 0.96);
+  margin-top: 2rem;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.socials {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.socials a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 3.5rem;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .hero-image {
+    order: -1;
+    margin-bottom: 1.5rem;
+  }
+
+  .nav {
+    position: absolute;
+    inset: 60px 1.25rem auto;
+    padding: 0.8rem 1rem;
+    border-radius: 0.9rem;
+    background: rgba(15, 23, 42, 0.98);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    transform-origin: top right;
+    transform: scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+
+  .nav.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+}
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.lightbox-img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 12px;
+}
+
+.lightbox .close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+}
